@@ -1,36 +1,43 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="fr">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sous Cote</title>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <!-- Vite doit compiler ton CSS Tailwind -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100 dark:bg-gray-900">
-            @include('layouts.navigation')
+<body class="bg-mainbg text-maintxt font-text flex flex-col min-h-screen">
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white dark:bg-gray-800 shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
+    <!-- HEADER -->
+    <header class="bg-[#6d0430] text-maintxt text-center py-6 mt-10">
+        <h1 class="text-5xl font-title tracking-widest">Sous Cote</h1>
+        <nav class="mt-4 space-x-6">
+            <a href="/" class="hover:underline">Accueil</a>
+            <a href="/artistes" class="hover:underline">Artistes</a>
+            <a href="/top" class="hover:underline">Top</a>
+            <a href="/contact" class="hover:underline">Contact</a>
+        </nav>
+    </header>
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
+    <!-- CONTENU PRINCIPAL -->
+    <main class="flex-grow">
+        @yield('content')
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#6d0430] text-maintxt text-center py-6 mt-10">
+        <p>&copy; 2026 Sous Cote. Tous droits réservés.</p>
+        <div class="mt-2 space-x-4">
+            <a href="#" class="hover:underline">Mentions légales</a>
+            <a href="#" class="hover:underline">Politique de confidentialité</a>
+            <a href="#" class="hover:underline">Contact</a>
         </div>
-    </body>
+    </footer>
+
+</body>
+
 </html>

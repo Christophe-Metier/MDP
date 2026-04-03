@@ -1,3 +1,24 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* FONTS PERSONNALISÉES */
+@font-face {
+    font-family: "WestWestCond";
+    src: url("/fonts/WestWestCond.otf") format("truetype");
+}
+
+@font-face {
+    font-family: "Rigidity";
+    src: url("/fonts/RigidityDemo.otf") format("truetype");
+}
+
+@font-face {
+    font-family: "Roboto";
+    src: url("/fonts/Roboto-Regular.otf") format("truetype");
+}
+
+/* STYLE GLOBAL */
+body {
+    @apply bg-mainbg text-maintxt font-text;
+}
